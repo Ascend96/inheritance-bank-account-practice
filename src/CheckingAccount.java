@@ -10,15 +10,17 @@ public class CheckingAccount extends BankAccount {
     // Opting to use an override as opposed to a new method (processWithdrawal) that just calls super.Withdraw because that way
     // the signature is the same regardless of type and truly embraces polymorphism as well as the LSP
     @Override
-    public void withdrawal(double amount) {
+    public boolean withdrawal(double amount) {
         System.out.println("Attempting to withdraw " + amount + " from your balance of " + balance);
         // if the amount is greater than the balance, allow the withdrawal and charge them an overdraft fee
         // otherwise if not we can reuse the superclass withdrawal method
         if(amount > balance) {
             System.out.println("You have overdrafted your account! A " + OVERDRAFT_FEE + "$ fee will be charged.");
             balance -= (amount + OVERDRAFT_FEE);
+            return true;
         } else{
-            super.withdrawal(amount);
+            var result = super.withdrawal(amount);
+            return result;
         }
     }
 

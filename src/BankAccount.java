@@ -17,29 +17,31 @@ public class BankAccount {
 
     // accepts a double value to add to the balance
     // does not accept any value less than 0 since it is not realistic to deposit a negative amount
-    public void deposit(double amount) {
+    public boolean deposit(double amount) {
         if(amount < 0) {
             System.out.println("You can not deposit negative amount");
-            return;
+            return false;
         }
         this.balance += amount;
         displayBalance(TransactionType.DEPOSIT, amount);
+        return true;
     }
 
     // accepts a double value to subtract from the balance
     // does not accept any value less than 0 since it is not realistic to withdraw a negative amount
-    public void withdrawal(double amount) {
+    public boolean withdrawal(double amount) {
         System.out.println("Attempting to withdraw " + amount + " from your balance of " + balance);
         if(amount < 0) {
             System.out.println("You can not withdraw negative amount");
-            return;
+            return false;
         }
         if(amount > balance) {
             System.out.println("Attempting to withdraw " + amount + " from your balance of " + balance + " will result in an overdraft. You are not allowed to overdraft your account. Please open a checking account for that feature.");
-            return;
+            return false;
         }
         this.balance -= amount;
         displayBalance(TransactionType.WITHDRAW, amount);
+        return true;
     }
 
     public String getFirstName() {
